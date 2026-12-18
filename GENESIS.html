@@ -1,20 +1,60 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GENESIS · Robot transfer lab</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08111e;color:#f2f4fa;font:15px/1.5 system-ui}main{max-width:1040px;margin:auto;padding:24px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #263548;padding-bottom:16px}strong{letter-spacing:4px}small,label{font:12px monospace;color:#a4b7cb}h1{font-size:clamp(24px,4vw,37px);letter-spacing:-1.4px;margin:18px 0 0}p{color:#b1c3d7;margin:5px 0 16px}button,select{background:#192b40;color:white;padding:10px 13px;border-radius:8px;border:1px solid #37516b;font:inherit;cursor:pointer}button:hover,select:hover{border-color:#72e4cd}select{display:block;margin-top:5px;font:14px system-ui}nav{justify-content:flex-start;align-items:flex-end}#go{background:#70e0cb;color:#091423;font-weight:700}article{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 10px}section{background:#101e30;border:1px solid #2a4059;border-radius:16px;overflow:hidden}section .row{padding:13px 16px 0}svg{display:block;width:100%}b{color:#73deca}input{width:100%;accent-color:#6fe0c8}aside{padding:14px 0}table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:9px 4px;border-bottom:1px solid #263548}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#a7bbd1}details{margin:14px 0;color:#b5c7de}summary{cursor:pointer;color:white;margin-bottom:9px} @media(max-width:640px){main{padding:14px}article{grid-template-columns:1fr}table{font-size:12px}}
-</style><main><header><strong>GENESIS</strong><small>ROBOT TRANSFER LAB / 0.1.0</small></header>
+</style><main><header><strong>GENESIS</strong><small>ROBOT TRANSFER LAB / 0.2.0</small></header>
 <h1>One demonstration, two different arms</h1><p>Choose the block order from top to bottom. Watch the shorter arm adapt the teacher’s movements.</p>
 <nav><label>Demonstration<select id=order><option value=201>C → A → B</option><option value=012>A → B → C</option><option value=021>A → C → B</option><option value=102>B → A → C</option><option value=120>B → C → A</option><option value=210>C → B → A</option></select></label>
-<label>Student method<select id=mode><option value=learn>Learned correction</option><option value=copy>Copy angles</option><option value=geo>Geometry only</option><option value=bias>Constant offset</option></select></label>
-<label>Joint response<select id=env><option value=0>Standard</option><option value=1>Unmodelled distortion</option></select></label>
+<label>Student method<select id=mode><option value=active>Adaptive calibration</option><option value=fixed>Expanded · fixed poses</option><option value=learn>Original correction</option><option value=copy>Copy angles</option><option value=geo>Geometry only</option><option value=bias>Constant offset</option></select></label>
+<label>Joint response<select id=env><option value=0>Standard</option><option value=1>Fifth-harmonic distortion</option><option value=2>Unseen third harmonic</option></select></label>
 <label>Calibration poses<select id=n><option>6</option><option>3</option><option>1</option><option>0</option></select></label><button id=shuffle>New layout</button></nav>
 <article><section><div class=row><span>Teacher</span><small>182 + 164 mm</small></div><svg id=a viewBox="0 0 450 415" aria-label="Teacher arm"></svg></section><section><div class=row><b>Student</b><small>158 + 156 mm</small></div><svg id=b viewBox="0 0 450 415" aria-label="Student arm"></svg></section></article>
 <div class=row><button id=go>Play transfer</button><span id=status></span><button id=reset>Restart</button></div><input id=seek aria-label="Replay position" type=range min=0 max=6 step=.001 value=0>
-<aside id=info></aside><div class=row><h3>Same layout, four methods</h3><button id=save>Export trial</button></div>
+<aside id=info></aside><details><summary>Calibration readings · command and response</summary><div id=readings></div></details><div class=row><h3>Same layout, six methods</h3><button id=save>Export trial</button></div>
 <table><thead><tr><th>Method</th><th>Probes</th><th>Mean error</th><th>Placed</th></tr></thead><tbody id=stats></tbody></table>
 <p>Scores use all six planned endpoints. Both pickup and placement must land within 10 mm. Red crosses mark misses. The two arms replay in sync for comparison.</p>
-<details><summary>What did the student learn?</summary><p>The demonstration supplies six joint poses. The student calculates the corresponding tool positions and finds its own joint angles. Calibration moves provide noisy endpoint readings. Recursive least squares fits six numbers that relate commanded angles to joint errors. The model then corrects the commands before replay.</p><p id=coef></p>Standard mode uses the same family of errors as the fitted model. Distortion adds a pattern outside that family. This is a planar kinematic simulation with known dimensions, ideal grasping and no collision or motor physics. The task sequence is supplied by the demonstration. No video understanding or neural policy is involved.</details>
+<details><summary>What did the student learn?</summary><p>The demonstration supplies six joint poses. The student calculates the corresponding tool positions and finds its own joint angles. Calibration moves provide noisy endpoint readings. Recursive least squares fits six or ten numbers that relate commanded angles to joint errors. The model then corrects the commands before replay.</p><p id=coef></p>Standard mode uses the same family of errors as the fitted model. Distortion adds a fifth harmonic. Both expanded models explicitly include it. The unseen condition uses a third harmonic outside the model. Adaptive calibration selects each next pose from 42 candidates to reduce uncertainty at the six predicted task endpoints. This is a planar kinematic simulation with known dimensions, ideal grasping and no collision or motor physics. The task sequence is supplied by the demonstration. No video understanding or neural policy is involved.</details>
 <details><summary>Benchmark · 200 layouts per condition</summary><button id=run>Run paired benchmark</button><div id=report></div></details>
 </main><script>
+// Task-weighted experimental design. The planner only sees desired poses,
+// its previous observations and the current inverse model.
+function adaptiveModel() {
+  const features = ([a,b]) => [1, Math.sin(a), Math.cos(b), Math.sin(5*a), Math.cos(5*b)];
+  const dot = (a,b) => a.reduce((s,x,i) => s+x*b[i],0);
+  const zeros = () => Array(5).fill(0);
+  let weights = [zeros(),zeros()];
+  let covariance = zeros().map((_,i) => zeros().map((_,j) => i===j ? 400 : 0));
+  const project = x => covariance.map(row => dot(row,x));
+  function inverse(goal) {
+    let q = goal;
+    for(let i=0; i<16; i++) {
+      const x = features(q);
+      q = weights.map((row,j) => goal[j]-dot(row,x));
+    }
+    return q;
+  }
+  function learn(q, measured) {
+    const x = features(q), v = project(x);
+    const gain = v.map(z => z/(1+dot(v,x)));
+    weights = weights.map((row,i) => {
+      const error = measured[i]-q[i]-dot(row,x);
+      return row.map((w,j) => w+gain[j]*error);
+    });
+    covariance = covariance.map((row,i) => row.map((z,j) => z-gain[i]*v[j]));
+  }
+  function select(candidates, goals) {
+    const task = goals.map(g => features(inverse(g)));
+    let best = -Infinity, index = -1;
+    candidates.forEach((q,i) => {
+      const x = features(q), v = project(x);
+      const reduction = task.reduce((s,t) => s+dot(t,v)**2,0)/(1+dot(x,v));
+      if(reduction > best) { best = reduction; index = i; }
+    });
+    return candidates.splice(index,1)[0];
+  }
+  return {learn,inverse,select,weights:()=>weights};
+}
+if(typeof module!=='undefined') module.exports=adaptiveModel;
+
 'use strict';
 const G=(()=>{
 const {cos,sin,atan2,acos,hypot}=Math,base=[225,354],teacher=[182,164],student=[158,156];
@@ -26,7 +66,7 @@ function scene(seed,order=[2,0,1],stress=false){
  let u=rand(seed),j=()=>16*(u()-.5),src=[106,176,246].map(y=>[98+j(),y+j()]),dst=[106,176,246].map(y=>[352+j(),y+j()]);
  let swap=[0,1,2];for(let i=2;i>0;i--){let k=Math.floor(u()*(i+1));[swap[i],swap[k]]=[swap[k],swap[i]]}
  let targets=order.map((id,i)=>[src[swap.indexOf(id)],dst[i]]);let scale=.1+.95*u();let coeff=[.085+.04*u(),-.09+.04*u(),.10+.03*u(),-.12+.04*u(),.05*u(),.08+.04*u()].map(x=>x*scale);
- function plant([a,b]){let z=stress ? .02+.10*scale : 0;return [a+coeff[0]+coeff[1]*sin(a)+coeff[2]*cos(b)+z*sin(5*a),b+coeff[3]+coeff[4]*sin(a)+coeff[5]*cos(b)+z*cos(5*b)]}
+ function plant([a,b]){let z=stress ? .02+.10*scale : 0;return [a+coeff[0]+coeff[1]*sin(a)+coeff[2]*cos(b)+z*sin((stress===2?3:5)*a),b+coeff[3]+coeff[4]*sin(a)+coeff[5]*cos(b)+z*cos((stress===2?3:5)*b)]}
  return {seed,order,src,dst,swap,targets,plant,stress}
 }
 // Recursive least squares on measured joint residuals, shared feature covariance.
@@ -41,17 +81,20 @@ function model(){
 }
 const probes=[[148,119],[327,244],[69,202],[307,95],[190,230],[368,175]]
 function run(s,mode,n=6){
- let bias=[0,0],m=model(),u=rand(s.seed+785),cal=[];
- if(mode==='learn'||mode==='bias')for(let pt of probes.slice(0,n)){
- let q=ik(pt,student),pos=fk(s.plant(q),student)[1].map(x=>x+3*(u()-.5));let measured=ik(pos,student);m.learn(q,measured);bias=bias.map((x,i)=>x+(measured[i]-q[i])/n);cal.push({command:q,observed:pos})}
+ let bias=[0,0],m=['active','fixed'].includes(mode)?(typeof require==='function'?require('./adaptive'):adaptiveModel)():model(),u=rand(s.seed+785),cal=[];
+ const goals=s.targets.flat().map(pt=>ik(pt,student));
+ const pool=[];
+ for(let x=90;x<=360;x+=45)for(let y=105;y<=255;y+=30)pool.push(ik([x,y],student));
+ if(!['copy','geo'].includes(mode))for(let i=0;i<Math.min(n,6);i++){
+ let q=mode==='active'?m.select(pool,goals):ik(probes[i],student),pos=fk(s.plant(q),student)[1].map(x=>x+3*(u()-.5));let measured=ik(pos,student);m.learn(q,measured);bias=bias.map((x,i)=>x+(measured[i]-q[i])/n);cal.push({command:q,observed:pos})}
  let movements=s.targets.map((pair,i)=>pair.map(pt=>{
  let tq=ik(pt,teacher),goal=ik(fk(tq,teacher)[1],student),cmd=mode==='copy'?tq:mode==='geo'?goal:mode==='bias'?goal.map((x,i)=>x-bias[i]):m.inverse(goal),q=s.plant(cmd),pos=fk(q,student)[1];return {pt,tq,cmd,q,pos,error:dist(pt,pos)}
  }));
  let errors=movements.flat().map(x=>x.error),success=movements.map(pair=>pair.every(v=>v.error<=10));
  return {mode,cal,bias,weights:m.weights(),movements,success,score:success.filter(Boolean).length,mean:errors.reduce((x,y)=>x+y)/6}
 }
-function benchmark(n=200){let out=[];for(let stress of [false,true])for(let mode of ['copy','geo','bias','learn']){
- let solved=0,blocks=0,error=0;for(let i=0;i<n;i++){let r=run(scene(10000+i,[[2,0,1],[1,2,0],[0,1,2]][i%3],stress),mode);solved+=Number(r.score===3);blocks+=r.score;error+=r.mean}
+function benchmark(n=200,start=10000){let out=[];for(let stress of [false,true,2])for(let mode of ['copy','geo','bias','learn','fixed','active']){
+ let solved=0,blocks=0,error=0;for(let i=0;i<n;i++){let r=run(scene(start+i,[[2,0,1],[1,2,0],[0,1,2]][i%3],stress),mode);solved+=Number(r.score===3);blocks+=r.score;error+=r.mean}
  out.push({stress,mode,trials:n,solved,blocks,meanError:+(error/n).toFixed(3)})}return out}
 return {scene,run,benchmark,teacher,student,fk,ik,base,dist,probes}
 })();
@@ -81,18 +124,19 @@ function arm(s,r,t,teach,id){
 }
 if(typeof module!=='undefined')module.exports=arm
 
-const el=id=>document.getElementById(id),methods={copy:'Copy angles',geo:'Geometry only',bias:'Constant offset',learn:'Learned correction'};
+const el=id=>document.getElementById(id),methods={active:'Adaptive calibration',fixed:'Expanded · fixed',copy:'Copy angles',geo:'Geometry only',bias:'Constant offset',learn:'Learned correction'};
 let seed=42,s,r,all,t=0,playing=false,last=0,frame;
 function draw(){el('a').innerHTML=arm(s,r,t,true,'a');el('b').innerHTML=arm(s,r,t,false,'b');el('seek').value=t;let i=Math.floor(t/2);el('status').textContent=t>=6?'Finished · '+r.score+'/3 placed':(Math.floor(t)%2?'Place ':'Pick ')+names[s.order[i]]+' · '+i+'/3 completed';el('go').textContent=playing?'Pause':t>=6?'Replay':'Play transfer'}
 function stop(){playing=false;cancelAnimationFrame(frame)}
-function setup(){stop();t=0;s=G.scene(seed,el('order').value.split('').map(Number),el('env').value==='1');let n=+el('n').value;all=Object.keys(methods).map(m=>G.run(s,m,n));r=all.find(x=>x.mode===el('mode').value);
+function setup(){stop();t=0;s=G.scene(seed,el('order').value.split('').map(Number),el('env').value==='2'?2:el('env').value==='1');let n=+el('n').value;all=Object.keys(methods).map(m=>G.run(s,m,n));r=all.find(x=>x.mode===el('mode').value);
 el('stats').innerHTML=all.map(x=>'<tr style="color:'+(x===r?'#73deca':'inherit')+'"><td>'+methods[x.mode]+'</td><td>'+x.cal.length+'</td><td>'+x.mean.toFixed(2)+' mm</td><td>'+x.score+'/3</td></tr>').join('');
-el('info').innerHTML='<small>LAYOUT '+seed+'</small> &nbsp; '+methods[r.mode]+' · <b>'+r.mean.toFixed(2)+' mm</b> mean endpoint error. '+(r.mode==='learn'?'Fitted from '+r.cal.length+' calibration poses.':'Try learned correction on the same layout.');
-el('coef').textContent=r.mode==='learn'?'Fitted coefficients in radians: '+r.weights.map(w=>w.map(x=>x.toFixed(4)).join(', ')).join(' / '):'Select learned correction to inspect its coefficients.';draw()}
+el('info').innerHTML='<small>LAYOUT '+seed+'</small> &nbsp; '+methods[r.mode]+' · <b>'+r.mean.toFixed(2)+' mm</b> mean endpoint error. '+(['learn','active','fixed'].includes(r.mode)?'Fitted from '+r.cal.length+' calibration poses.':'Try adaptive calibration on the same layout.');
+el('readings').innerHTML=r.cal.map((v,i)=>'<div>Pose '+(i+1)+' · requested '+G.fk(v.command,G.student)[1].map(Math.round).join(', ')+' mm → measured '+v.observed.map(Math.round).join(', ')+' mm</div>').join('')||'No measurements used.';
+el('coef').textContent=['learn','active','fixed'].includes(r.mode)?'Fitted coefficients in radians: '+r.weights.map(w=>w.map(x=>x.toFixed(4)).join(', ')).join(' / '):'Select adaptive calibration to inspect its coefficients.';draw()}
 function tick(now){if(!playing)return;t=Math.min(6,t+(now-last)/1050);last=now;if(t>=6)playing=false;draw();if(playing)frame=requestAnimationFrame(tick)}
 el('go').onclick=()=>{if(playing){stop();draw();return}if(t>=6)t=0;playing=true;last=performance.now();frame=requestAnimationFrame(tick)}
 el('reset').onclick=setup;el('seek').oninput=e=>{stop();t=+e.target.value;draw()};for(let id of ['order','mode','n','env'])el(id).onchange=setup;
-el('shuffle').onclick=()=>{seed++;setup()};el('run').onclick=()=>el('report').innerHTML=G.benchmark().map(x=>'<div>'+(x.stress?'Distortion':'Standard')+' · '+methods[x.mode]+' · '+x.solved+'/200 solved · '+x.meanError+' mm</div>').join('');
+el('shuffle').onclick=()=>{seed++;setup()};el('run').onclick=()=>el('report').innerHTML=G.benchmark(200,50000).map(x=>'<div>'+(x.stress===2?'Unseen':x.stress?'Distortion':'Standard')+' · '+methods[x.mode]+' · '+x.solved+'/200 solved · '+x.meanError+' mm</div>').join('');
 el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({scene:s,results:all},null,2)],{type:'application/json'}));a.download='genesis-'+seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 setup()
 </script></html>

@@ -1,19 +1,30 @@
-# GENESIS v0.1.0 — Robot transfer lab
-Independent prototype for Abhilash B. Generated with AI assistance. No external dependencies. Open GENESIS.html locally. For source changes, run node build.js and node smoke.js in this folder using Node.js 24. The build recreates the HTML, preview.svg and benchmark.json. The smoke test uses simulated browser controls.
+# GENESIS Robotics · v0.2.0
 
-## Show it in one minute
-Leave layout 42 selected. Choose Copy angles, then Play transfer. The short arm misses. Choose Learned correction and play again. Scrub to inspect the two endpoints at each integer step. Switch to Unmodelled distortion. Ask a judge to choose a new layout or a different ordering. Export one trial for inspection. All scores are computed before playback, which shows a synchronized replay. Colors indicate block identity, rings mark the desired slots and crosses indicate misses.
+Can a shorter robot arm reproduce a longer arm's demonstration using six calibration moves? This offline, AI-assisted research prototype compares six methods for planar pick-and-place transfer.
 
-## What transfers
-The teacher generates one scripted demonstration from the user's choice of slots. Its six joint poses are the source of the student's tool targets. Both bases use the same known coordinate system. Forward kinematics converts each teacher pose to a point, then analytic inverse kinematics gives nominal student commands. The student estimates its own motor response using separate calibration observations. It does not infer intent, recognize objects from pixels or train a neural network. Its learned parameters model the student's joint errors, not the sorting rule.
+![GENESIS transfer preview](preview.svg)
 
-Two rigid links move in a plane. The hidden simulated response adds a residual to each command. The student fits each residual against [1, sin(shoulder), cos(elbow)] using recursive least squares with initial covariance 1000 I. Observations are tool positions with independent uniform noise within ±1.5 mm per axis. Six fixed calibration poses are separate from task targets. Six iterations approximately invert the fitted response. The constant-offset baseline averages joint errors on the same probes. The distortion condition adds higher-frequency joint terms outside the fitted family.
+## Run
+Open GENESIS.html locally. No server or install needed. Choose Fifth-harmonic distortion and six poses. Play Original correction, then Adaptive calibration. Expand Calibration readings to see the chosen locations. Try Unseen third harmonic to expose the main limitation. Change the order and layout, scrub through the animation or export the trial as JSON. Scores are computed before replay.
 
-## Evidence and limits
-Run the paired benchmark in the browser. Seeds 10000–10199 vary layouts and response coefficients. Each condition uses the same scenes for all four methods, cycling three orders. A block requires both endpoints within 10 simulated mm. Only three successful blocks count as a complete task. Mean error includes planned placements even after a failed pickup. Endpoint replay ignores collisions, gripper dynamics, inertia, camera errors and path feasibility. Simulated lengths and errors are illustrative. Standard-mode results are optimistic because the simulator matches the model family. These development trials are not independent physical validation.
+## Reproduce
+With Node.js 24 run `node build.js`, `node smoke.js` and `node test.js`. No npm packages required. Build regenerates the HTML, SVG preview and benchmark.json. The browser test uses a mock DOM. The benchmark button uses a fixed six poses and 200 layouts per condition regardless of demo controls.
 
-## Next experiment
-Add an adaptive choice of calibration poses, then compare with the current six fixed probes under a matched observation budget on fresh unseen seeds. Count full-task successes, calibration cost and failures. After validation, add a ROS 2 and Gazebo adapter. The future miniature physical teaching robot is separate from this simulation.
+## Paired simulation results
+Complete tasks / 200, six probes for calibrated methods. Seeds 50000–50199 cycle three block orders. A task passes when all six pick and place endpoints land within 10 simulated mm. Each method sees the same layouts and indexed noise. The JSON field stress is false for standard, true for fifth harmonic and 2 for third harmonic.
 
-## Sponsor pilot
-Ask a university lab for mentor time and supervised access to two existing educational arms of different dimensions. Offer a reproducible comparison of transfer methods and a short failure report. No funding or endorsement is assumed. Disclose this existing prototype and AI assistance when checking event eligibility. Do not submit it as newly built at a from-scratch event.
+|Method|Standard|Fifth harmonic|Unseen third harmonic|
+|---|---:|---:|---:|
+|Copy angles|0|0|0|
+|Known geometry|18|16|0|
+|Constant bias|39|24|0|
+|Original correction|200|25|8|
+|Expanded, fixed poses|200|200|3|
+|Expanded, adaptive poses|200|200|6|
+
+The original model also scored 30/200 on fifth-harmonic layouts in the old v0.1 set (seeds 10000–10199). Compare methods on matching seeds only. The expanded fixed and adaptive models both solved all matched fifth-harmonic cases. The improvement in completion over the original cannot be attributed to adaptive selection alone. Mean endpoint error decreased from 1.544 to 1.212 simulated mm with adaptive selection on that condition. The unfamiliar third harmonic breaks both approaches. Next experiment: reserve independent verification poses and abstain when predictions disagree with measurements.
+
+## How it works
+The demonstration is a scripted sequence of six teacher joint poses from the selected ordering. Forward kinematics recovers tool goals. Inverse kinematics accounts for the student's different link lengths. The student sees its own calibration tool positions with ±1.5 mm independent uniform measurement noise per axis. It estimates joint error by recursive least squares. The original features are 1, sin(a), cos(b). The expanded models add sin(5a), cos(5b) to match the known simulator distortion. The active planner scores 42 candidate poses by expected reduction of parameter uncertainty projected onto the six current task commands. It updates after each observation. The two expanded methods share the same prior, features and inverse solver. The fixed baseline has its own predefined six poses.
+
+This is a kinematic benchmark with ideal grasping, known link lengths and a shared coordinate system. No neural policy, human video recognition, motor physics, collision checking or physical robot. The estimated weights describe motor errors. The demonstration provides the sorting sequence. Disclose prior work and AI assistance when entering competitions.

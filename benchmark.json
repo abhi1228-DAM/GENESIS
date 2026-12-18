@@ -5,23 +5,23 @@
     "trials": 200,
     "solved": 0,
     "blocks": 0,
-    "meanError": 25.452
+    "meanError": 25.363
   },
   {
     "stress": false,
     "mode": "geo",
     "trials": 200,
-    "solved": 15,
-    "blocks": 110,
-    "meanError": 19.058
+    "solved": 18,
+    "blocks": 113,
+    "meanError": 18.909
   },
   {
     "stress": false,
     "mode": "bias",
     "trials": 200,
-    "solved": 34,
-    "blocks": 233,
-    "meanError": 9.989
+    "solved": 39,
+    "blocks": 249,
+    "meanError": 9.785
   },
   {
     "stress": false,
@@ -29,38 +29,118 @@
     "trials": 200,
     "solved": 200,
     "blocks": 600,
-    "meanError": 0.863
+    "meanError": 0.918
+  },
+  {
+    "stress": false,
+    "mode": "fixed",
+    "trials": 200,
+    "solved": 200,
+    "blocks": 600,
+    "meanError": 1.433
+  },
+  {
+    "stress": false,
+    "mode": "active",
+    "trials": 200,
+    "solved": 200,
+    "blocks": 600,
+    "meanError": 1.148
   },
   {
     "stress": true,
     "mode": "copy",
     "trials": 200,
     "solved": 0,
-    "blocks": 65,
-    "meanError": 21.236
+    "blocks": 63,
+    "meanError": 21.173
   },
   {
     "stress": true,
     "mode": "geo",
     "trials": 200,
-    "solved": 18,
+    "solved": 16,
     "blocks": 114,
-    "meanError": 17.411
+    "meanError": 17.562
   },
   {
     "stress": true,
     "mode": "bias",
     "trials": 200,
-    "solved": 22,
+    "solved": 24,
     "blocks": 156,
-    "meanError": 12.266
+    "meanError": 12.452
   },
   {
     "stress": true,
     "mode": "learn",
     "trials": 200,
-    "solved": 30,
-    "blocks": 166,
-    "meanError": 11.546
+    "solved": 25,
+    "blocks": 175,
+    "meanError": 11.177
+  },
+  {
+    "stress": true,
+    "mode": "fixed",
+    "trials": 200,
+    "solved": 200,
+    "blocks": 600,
+    "meanError": 1.544
+  },
+  {
+    "stress": true,
+    "mode": "active",
+    "trials": 200,
+    "solved": 200,
+    "blocks": 600,
+    "meanError": 1.212
+  },
+  {
+    "stress": 2,
+    "mode": "copy",
+    "trials": 200,
+    "solved": 0,
+    "blocks": 0,
+    "meanError": 32.693
+  },
+  {
+    "stress": 2,
+    "mode": "geo",
+    "trials": 200,
+    "solved": 0,
+    "blocks": 28,
+    "meanError": 21.354
+  },
+  {
+    "stress": 2,
+    "mode": "bias",
+    "trials": 200,
+    "solved": 0,
+    "blocks": 102,
+    "meanError": 14.76
+  },
+  {
+    "stress": 2,
+    "mode": "learn",
+    "trials": 200,
+    "solved": 8,
+    "blocks": 219,
+    "meanError": 9.741
+  },
+  {
+    "stress": 2,
+    "mode": "fixed",
+    "trials": 200,
+    "solved": 3,
+    "blocks": 83,
+    "meanError": 13.773
+  },
+  {
+    "stress": 2,
+    "mode": "active",
+    "trials": 200,
+    "solved": 6,
+    "blocks": 209,
+    "meanError": 11.708
   }
 ]

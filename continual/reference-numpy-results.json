@@ -1,0 +1,515 @@
+{
+  "backend": "numpy-cpu",
+  "source_model_sha256": "167377a20b43feb9d26af35e92fa71f0c383a8634a900b7d3fd95cc1c713e095",
+  "seed": 73,
+  "train_episodes_per_stage": 200,
+  "eval_episodes_per_condition": 120,
+  "eval_seeds": [
+    83000,
+    83119
+  ],
+  "steps_per_stage": 240,
+  "batch_size": 64,
+  "replay_examples_per_stage_max": 256,
+  "records": [
+    {
+      "stage": "initial",
+      "frozen": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 0.8922096744491627
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 1.1773282454341698
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 15.016716014796078
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 10.307759378942952
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.245445762305605
+        }
+      ],
+      "sequential": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 0.8922096744491627
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 1.1773282454341698
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 15.016716014796078
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 10.307759378942952
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.245445762305605
+        }
+      ],
+      "replay": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 0.8922096744491627
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 1.1773282454341698
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 15.016716014796078
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 10.307759378942952
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.245445762305605
+        }
+      ]
+    },
+    {
+      "stage": "standard",
+      "memory_examples": 256,
+      "frozen": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 0.8922096744491627
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 1.1773282454341698
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 15.016716014796078
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 10.307759378942952
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.245445762305605
+        }
+      ],
+      "sequential": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 1.7358729876475394
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 2.445699807103515
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.750792833347093
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 9.978380634200024
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 13.894471263912793
+        }
+      ],
+      "replay": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 1.7358729876475394
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 2.445699807103515
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.750792833347093
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 9.978380634200024
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 13.894471263912793
+        }
+      ]
+    },
+    {
+      "stage": "fifth",
+      "memory_examples": 512,
+      "frozen": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 0.8922096744491627
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 1.1773282454341698
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 15.016716014796078
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 10.307759378942952
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.245445762305605
+        }
+      ],
+      "sequential": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 46,
+          "mean_error_mm": 6.807013329059855
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 65,
+          "mean_error_mm": 4.404635607184985
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 11.579128389217402
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 12.611715565296395
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 1,
+          "mean_error_mm": 12.229806566021951
+        }
+      ],
+      "replay": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 2.1150734334093912
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 62,
+          "mean_error_mm": 4.546131338997523
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 16.298395713953013
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 10.227159128332918
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 1,
+          "mean_error_mm": 11.889727261982681
+        }
+      ]
+    },
+    {
+      "stage": "third",
+      "memory_examples": 768,
+      "frozen": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 0.8922096744491627
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 1.1773282454341698
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 15.016716014796078
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 10.307759378942952
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.245445762305605
+        }
+      ],
+      "sequential": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 3,
+          "mean_error_mm": 10.897658388573795
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 7.056999796798099
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 114,
+          "mean_error_mm": 2.595710088309773
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 16.19284087935183
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.986832686671862
+        }
+      ],
+      "replay": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 2.1655356967589143
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 82,
+          "mean_error_mm": 3.2785236433835623
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 67,
+          "mean_error_mm": 3.983819300246772
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 3,
+          "mean_error_mm": 9.33690207908284
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 12.284219430822255
+        }
+      ]
+    },
+    {
+      "stage": "seventh",
+      "memory_examples": 1024,
+      "frozen": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 0.8922096744491627
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "mean_error_mm": 1.1773282454341698
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 15.016716014796078
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 10.307759378942952
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.245445762305605
+        }
+      ],
+      "sequential": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 9.880892852691884
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 33,
+          "mean_error_mm": 6.9671449134249235
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 12.243812610919003
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 4,
+          "mean_error_mm": 10.317292091398347
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 14.397818578561987
+        }
+      ],
+      "replay": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 112,
+          "mean_error_mm": 4.2169093080291224
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 74,
+          "mean_error_mm": 4.075902331979188
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 52,
+          "mean_error_mm": 4.744576543340708
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 16,
+          "mean_error_mm": 8.302400362957902
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "mean_error_mm": 13.016160278046852
+        }
+      ]
+    }
+  ]
+}

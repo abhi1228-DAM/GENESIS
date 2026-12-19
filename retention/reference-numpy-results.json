@@ -1,0 +1,1111 @@
+{
+  "backend": "numpy-cpu",
+  "source_model_sha256": "167377a20b43feb9d26af35e92fa71f0c383a8634a900b7d3fd95cc1c713e095",
+  "validation_seeds": [
+    90000,
+    90099
+  ],
+  "test_seeds": [
+    92000,
+    92119
+  ],
+  "steps_per_specialist": 240,
+  "train_episodes_per_stage": 200,
+  "records": [
+    {
+      "seed": 73,
+      "accepted_specialists": [],
+      "decisions": [
+        {
+          "specialist": "third",
+          "accepted": false,
+          "incumbent": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 15.191900677686016,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 10.360815897643235,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            }
+          ],
+          "candidate": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 75,
+              "executed": 89,
+              "verified_solved": 73,
+              "failed": 16,
+              "abstained": 11,
+              "unnecessary_abstention": 2,
+              "mean_mm": 5.01997387100209,
+              "probes_per_scene": 8,
+              "specialist_routes": 91
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 10.360815897643235,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            }
+          ]
+        },
+        {
+          "specialist": "seventh",
+          "accepted": false,
+          "incumbent": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 15.191900677686016,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 10.360815897643235,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            }
+          ],
+          "candidate": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 15.191900677686016,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 10.920891250231255,
+              "probes_per_scene": 8,
+              "specialist_routes": 93
+            }
+          ]
+        }
+      ],
+      "frozen_test": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 120,
+          "verified_solved": 120,
+          "failed": 0,
+          "abstained": 0,
+          "unnecessary_abstention": 0,
+          "mean_mm": 0.9208313898527183,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 15,
+          "verified_solved": 15,
+          "failed": 0,
+          "abstained": 105,
+          "unnecessary_abstention": 105,
+          "mean_mm": 1.4454156643365421,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 15.423208206354147,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 10.520450898720412,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 13.846214307267369,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        }
+      ],
+      "retention_test": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 120,
+          "verified_solved": 120,
+          "failed": 0,
+          "abstained": 0,
+          "unnecessary_abstention": 0,
+          "mean_mm": 0.9208313898527183,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 15,
+          "verified_solved": 15,
+          "failed": 0,
+          "abstained": 105,
+          "unnecessary_abstention": 105,
+          "mean_mm": 1.4454156643365421,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 15.423208206354147,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 10.520450898720412,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 13.846214307267369,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        }
+      ],
+      "checkpoint_sha256": "9c56646fbf58f4740e54aa393b84668b2a180ca80fb3985dbacc1748d9d3b933"
+    },
+    {
+      "seed": 74,
+      "accepted_specialists": [],
+      "decisions": [
+        {
+          "specialist": "third",
+          "accepted": false,
+          "incumbent": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 15.191900677686016,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 10.360815897643235,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            }
+          ],
+          "candidate": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 81,
+              "executed": 89,
+              "verified_solved": 80,
+              "failed": 9,
+              "abstained": 11,
+              "unnecessary_abstention": 1,
+              "mean_mm": 5.038079126730594,
+              "probes_per_scene": 8,
+              "specialist_routes": 91
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 10.360815897643235,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            }
+          ]
+        },
+        {
+          "specialist": "seventh",
+          "accepted": false,
+          "incumbent": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 15.191900677686016,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 10.360815897643235,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            }
+          ],
+          "candidate": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 15.191900677686016,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 11.956044680351766,
+              "probes_per_scene": 8,
+              "specialist_routes": 93
+            }
+          ]
+        }
+      ],
+      "frozen_test": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 120,
+          "verified_solved": 120,
+          "failed": 0,
+          "abstained": 0,
+          "unnecessary_abstention": 0,
+          "mean_mm": 0.9208313898527183,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 15,
+          "verified_solved": 15,
+          "failed": 0,
+          "abstained": 105,
+          "unnecessary_abstention": 105,
+          "mean_mm": 1.4454156643365421,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 15.423208206354147,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 10.520450898720412,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 13.846214307267369,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        }
+      ],
+      "retention_test": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 120,
+          "verified_solved": 120,
+          "failed": 0,
+          "abstained": 0,
+          "unnecessary_abstention": 0,
+          "mean_mm": 0.9208313898527183,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 15,
+          "verified_solved": 15,
+          "failed": 0,
+          "abstained": 105,
+          "unnecessary_abstention": 105,
+          "mean_mm": 1.4454156643365421,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 15.423208206354147,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 10.520450898720412,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 13.846214307267369,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        }
+      ],
+      "checkpoint_sha256": "9c56646fbf58f4740e54aa393b84668b2a180ca80fb3985dbacc1748d9d3b933"
+    },
+    {
+      "seed": 75,
+      "accepted_specialists": [],
+      "decisions": [
+        {
+          "specialist": "third",
+          "accepted": false,
+          "incumbent": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 15.191900677686016,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 10.360815897643235,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            }
+          ],
+          "candidate": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 66,
+              "executed": 88,
+              "verified_solved": 66,
+              "failed": 22,
+              "abstained": 12,
+              "unnecessary_abstention": 0,
+              "mean_mm": 5.395488700356971,
+              "probes_per_scene": 8,
+              "specialist_routes": 91
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 10.360815897643235,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            }
+          ]
+        },
+        {
+          "specialist": "seventh",
+          "accepted": false,
+          "incumbent": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 15.191900677686016,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 10.360815897643235,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            }
+          ],
+          "candidate": [
+            {
+              "condition": "standard",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 100,
+              "verified_solved": 100,
+              "failed": 0,
+              "abstained": 0,
+              "unnecessary_abstention": 0,
+              "mean_mm": 0.8362569049932528,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "fifth",
+              "tasks": 100,
+              "solved": 100,
+              "executed": 6,
+              "verified_solved": 6,
+              "failed": 0,
+              "abstained": 94,
+              "unnecessary_abstention": 94,
+              "mean_mm": 1.0897941755320513,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "third",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 15.191900677686016,
+              "probes_per_scene": 8,
+              "specialist_routes": 0
+            },
+            {
+              "condition": "seventh",
+              "tasks": 100,
+              "solved": 0,
+              "executed": 0,
+              "verified_solved": 0,
+              "failed": 0,
+              "abstained": 100,
+              "unnecessary_abstention": 0,
+              "mean_mm": 11.626360203263374,
+              "probes_per_scene": 8,
+              "specialist_routes": 93
+            }
+          ]
+        }
+      ],
+      "frozen_test": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 120,
+          "verified_solved": 120,
+          "failed": 0,
+          "abstained": 0,
+          "unnecessary_abstention": 0,
+          "mean_mm": 0.9208313898527183,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 15,
+          "verified_solved": 15,
+          "failed": 0,
+          "abstained": 105,
+          "unnecessary_abstention": 105,
+          "mean_mm": 1.4454156643365421,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 15.423208206354147,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 10.520450898720412,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 13.846214307267369,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        }
+      ],
+      "retention_test": [
+        {
+          "condition": "standard",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 120,
+          "verified_solved": 120,
+          "failed": 0,
+          "abstained": 0,
+          "unnecessary_abstention": 0,
+          "mean_mm": 0.9208313898527183,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "fifth",
+          "tasks": 120,
+          "solved": 120,
+          "executed": 15,
+          "verified_solved": 15,
+          "failed": 0,
+          "abstained": 105,
+          "unnecessary_abstention": 105,
+          "mean_mm": 1.4454156643365421,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "third",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 15.423208206354147,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "seventh",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 10.520450898720412,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        },
+        {
+          "condition": "ninth",
+          "tasks": 120,
+          "solved": 0,
+          "executed": 0,
+          "verified_solved": 0,
+          "failed": 0,
+          "abstained": 120,
+          "unnecessary_abstention": 0,
+          "mean_mm": 13.846214307267369,
+          "probes_per_scene": 8,
+          "specialist_routes": 0
+        }
+      ],
+      "checkpoint_sha256": "9c56646fbf58f4740e54aa393b84668b2a180ca80fb3985dbacc1748d9d3b933"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "backend": "torch-mps",
+  "training_episodes": 1200,
+  "epochs": 100,
+  "seed": 42,
+  "train_seeds": [
+    100000,
+    101199
+  ],
+  "test_seeds": [
+    50000,
+    50199
+  ],
+  "results": [
+    {
+      "stress": false,
+      "tasks": 200,
+      "neural": {
+        "solved": 200,
+        "mean": 0.9925692711610553
+      },
+      "fixed": {
+        "solved": 200,
+        "mean": 1.4328669081444918
+      },
+      "active": {
+        "solved": 200,
+        "mean": 1.14778147888274
+      }
+    },
+    {
+      "stress": true,
+      "tasks": 200,
+      "neural": {
+        "solved": 200,
+        "mean": 1.1813124853821748
+      },
+      "fixed": {
+        "solved": 200,
+        "mean": 1.54351225576237
+      },
+      "active": {
+        "solved": 200,
+        "mean": 1.211929994511122
+      }
+    },
+    {
+      "stress": 2,
+      "tasks": 200,
+      "neural": {
+        "solved": 0,
+        "mean": 13.098114235925818
+      },
+      "fixed": {
+        "solved": 3,
+        "mean": 13.773372986434994
+      },
+      "active": {
+        "solved": 6,
+        "mean": 11.70752906280752
+      }
+    }
+  ]
+}

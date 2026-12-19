@@ -1,0 +1,64 @@
+{
+  "backend": "numpy-cpu",
+  "training_episodes": 1200,
+  "epochs": 100,
+  "seed": 42,
+  "train_seeds": [
+    100000,
+    101199
+  ],
+  "test_seeds": [
+    50000,
+    50199
+  ],
+  "results": [
+    {
+      "stress": false,
+      "tasks": 200,
+      "neural": {
+        "solved": 200,
+        "mean": 1.0356358674565833
+      },
+      "fixed": {
+        "solved": 200,
+        "mean": 1.4328669081444927
+      },
+      "active": {
+        "solved": 200,
+        "mean": 1.1477814788827418
+      }
+    },
+    {
+      "stress": true,
+      "tasks": 200,
+      "neural": {
+        "solved": 200,
+        "mean": 1.285648934520461
+      },
+      "fixed": {
+        "solved": 200,
+        "mean": 1.54351225576237
+      },
+      "active": {
+        "solved": 200,
+        "mean": 1.211929994511122
+      }
+    },
+    {
+      "stress": 2,
+      "tasks": 200,
+      "neural": {
+        "solved": 0,
+        "mean": 15.117036755861957
+      },
+      "fixed": {
+        "solved": 3,
+        "mean": 13.773372986434994
+      },
+      "active": {
+        "solved": 6,
+        "mean": 11.707529062807533
+      }
+    }
+  ]
+}
